@@ -1,43 +1,30 @@
-# 🛡️ Geo-Trust: Next-Gen Decentralized Land Registry
+# 🛡️ Geo-Trust: Next-Gen Decentralized Land Registry (Live Production Platform)
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind--CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Leaflet](https://img.shields.io/badge/Leaflet-1.9-199900?logo=leaflet&logoColor=white)](https://leafletjs.com/)
-[![Vite](https://img.shields.io/badge/Vite-5.0-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-20-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Railway](https://img.shields.io/badge/Railway-Deploy-0B0D11?logo=railway&logoColor=white)](https://railway.app/)
+[![Vercel](https://img.shields.io/badge/Vercel-Production-000000?logo=vercel&logoColor=white)](https://vercel.com/)
 
-**Geo-Trust** is a premier, blockchain-powered geospatial simulation platform designed to modernize the global real estate sector. By merging high-precision GIS mapping with an immutable digital ledger, Geo-Trust provides a production-grade blueprint for secure property lifecycle management with unmatched visual fidelity.
+**Geo-Trust** is a premier, blockchain-powered geospatial registry platform. By merging high-precision GIS mapping with an immutable digital ledger, Geo-Trust provides a production-grade system for secure property life-cycle management. It features a live Full-Stack architecture with a persistent MongoDB database and a cinematic Glassmorphism UI.
 
 ---
 
 ## ✨ Core Pillars & New Features
 
 ### 📍 1. Exact Plot-Level Geospatial Identity
-*   **Precision Pin-Dropping**: Integrated **Leaflet** & **OpenStreetMap** (OSM) for exact GPS coordinate capture during registration.
-*   **Mobile Deep-Linking**: One-click navigation to exact property boundaries via **Google Maps** native app integration using `geo:` URI schemes.
-*   **Property MiniMaps**: Every registry record now includes a live, interactive map preview of the exact land plot.
+*   **Precision Mapping**: Integrated **Leaflet** & **OpenStreetMap** (OSM) for exact GPS coordinate capture.
+*   **Mobile Deep-Linking**: One-click navigation to property boundaries via **Google Maps** native app integration using `geo:` schemes.
+*   **Property MiniMaps**: Every registry record includes a live, interactive map preview of the specific plot.
 
-### 🏛️ 2. Sovereign Property Registry
-*   **Immutable Digital Deeds**: Properties are cryptographically secured assets (Simulated ERC-721), ensuring absolute proof of ownership.
-*   **High-Fidelity Visuals**: Advanced property cards featuring **Architectural Glass** finishes and dynamic land classification states.
-*   **Real-time Ledger Sync**: Persistence layer powered by `localStorage` with block-level integrity checks.
+### 🏛️ 2. Live Decentralized Ledger (Full-Stack)
+*   **Persistent Registry**: Migrated from simulation to a live **Node.js/Express** API connected to a **MongoDB Atlas** cluster.
+*   **Hybrid State Machine**: Real-time sync between live database records and local storage fallback for 100% uptime.
+*   **8s Consensus Simulation**: Advanced validator loop simulating real-world blockchain latency and transaction finality.
 
-### 📜 3. Advanced Multi-Step Onboarding
-*   **Onboarding Flow**: A refined, 5-stage Transfer workflow (Deed → Parties → Location → Financials → Mint) powered by specialized **shadcn** logic.
-*   **Live Validation**: Context-aware input validation ensures rigorous data capture (Buyer ID Hashes, Wallet Addresses, Stamp Duty percentages).
-*   **Cinematic transitions**: Seamless interactions between form steps using **Framer Motion** for a premium enterprise feel.
-
-### 📊 4. Live Registry Intelligence
-*   **Interactive Analytics**: upgraded Reports page with glassmorphism dashboards, showing "Total Value on Chain" and "Plot Distribution" via **Recharts**.
-*   **Forensic Explorer**: A real-time block explorer tracking the most recent network updates with precision status indicators.
-*   **Identity Verification**: Integrated metrics for verified Identities and Network Consensus nodes.
-
----
-
-## 🎨 Design Philosophy: "Architectural Clarity"
-Geo-Trust features a modern **Glassmorphism** aesthetic, conveying trust through visual transparency:
-*   **Dynamic Backgrounds**: Floating background ornaments in Teal and Orange provide depth and motion.
-*   **Premium Typography**: Leveraging **Playfair Display** (Serif) for authority and **DM Sans** for readability.
-*   **Modern Auth Experience**: An animated, high-fidelity carousels on the Login page with auto-advancing slides and Google OAuth integration.
+### 📊 3. Live Registry Intelligence
+*   **Interactive Analytics**: Upgraded Reports page with glassmorphism dashboards via **Recharts**, showing real-time "Total Value on Chain" and "Network Health."
+*   **Block Explorer**: A real-time monitor tracking the most recent 20 network status updates with precision "Pending" and "Transferred" indicators.
 
 ---
 
@@ -45,56 +32,59 @@ Geo-Trust features a modern **Glassmorphism** aesthetic, conveying trust through
 
 | Layer | Technology |
 | :--- | :--- |
-| **Framework** | [React 19](https://reactjs.org/) (Strict Mode) |
+| **Frontend** | [React 19](https://reactjs.org/) (Strict Mode) |
 | **API Backend** | [Node.js](https://nodejs.org/) + [Express](https://expressjs.com/) |
 | **Database** | [MongoDB Atlas](https://www.mongodb.com/atlas/database) (NoSQL Ecosystem) |
 | **GIS / Mapping** | [Leaflet](https://leafletjs.com/) + [OpenStreetMap](https://www.openstreetmap.org/) |
-| **Build Tool** | [Vite](https://vitejs.dev/) (Ultra-fast HMR) |
-| **Styling** | [Tailwind CSS](https://tailwindcss.com/) + [Vanilla CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) |
-| **Components** | [shadcn/ui](https://ui.shadcn.com/) (Primitive-based architecture) |
+| **Build Tool** | [Vite](https://vitejs.dev/) |
+| **Styling** | [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) |
 | **Animations** | [Framer Motion](https://www.framer.com/motion/) |
-| **Notifications**| [Sonner](https://sonner.steventey.com/) (Cinematic Toast System) |
-| **Data Flow** | [React Context API](https://react.dev/learn/passing-data-deeply-with-context) |
+| **Auth** | [Google Identity Services](https://console.cloud.google.com/) (OAuth 2.0) |
 
 ---
 
-## ⚡ Quick Start
+## 🚀 Production Deployment
 
-### 1. Repository Setup
+### 1. Backend (Railway)
+1.  Deploy the root repository to [Railway.app](https://railway.app/).
+2.  **Environment Variables**:
+    - `MONGODB_URI`: Your MongoDB Atlas connection string (e.g., `mongodb+srv://...`).
+    - `PORT`: Leave blank for automatic management or set to `5000`.
+3.  **Root Settings**: Ensure the service is pointed to the `backend/server.js` listener.
+
+### 2. Frontend (Vercel)
+1.  Import the repository to [Vercel](https://vercel.com/).
+2.  Set **Root Directory** to `frontend`.
+3.  **Environment Variables**:
+    - `VITE_API_URL`: Your live Railway URL (e.g., `https://.../api`).
+    - `VITE_GOOGLE_CLIENT_ID`: Your Google OAuth client ID.
+
+---
+
+## ⚡ Developer Quick Start
+
+### 1. Installation
 ```bash
-# Clone the repository
 git clone <repository-url>
-
-# Navigate to frontend
-cd Blockchain/frontend
-
-# Install dependencies
-npm install
+npm install                     # Install root deployment dependencies
+cd backend && npm install       # Setup API
+cd ../frontend && npm install   # Setup UI
 ```
 
-### 2. Configure Authentication
-To enable native Google Account selection:
-1. Obtain an OAuth 2.0 Client ID from the [Google Cloud Console](https://console.cloud.google.com/).
-2. Add `http://localhost:5173` to your **Authorized JavaScript origins**.
-3. Update `src/pages/LoginPage.jsx` with your Client ID.
+### 2. Database Initialization
+Once deployed, run the seed command once to populate your MongoDB cluster:
+`GET https://your-api.railway.app/api/properties/seed`
 
-### 3. Launch the Node
-```bash
-npm run dev
-```
-Access the dashboard at `http://localhost:5173`.
+### 3. Running Locally
+- **Backend**: `node backend/server.js` (at `http://localhost:5000`)
+- **Frontend**: `cd frontend && npm run dev` (at `http://localhost:5173`)
 
 ---
 
-## 📁 System Architecture
-*   `src/lib/geoUtils.js`: Centralized logic for coordinate formatting and deep-link generation.
-*   `src/components/ui/LocationPicker.jsx`: Interactive map component for precise plot selection.
-*   `src/pages/TransferPage.jsx`: The new multi-step ownership migration interface.
-*   `src/context/RegistryContext.jsx`: The core ledger logic and state machine.
-
----
-
-## 🛡️ License
-Distributed under the **MIT License**. Build for educational excellence and high-performance blockchain simulations.
+## 🛡️ License & Architecture
+Distributed under the **MIT License**.
+*   `backend/server.js`: Centralized REST API for properties and transactions.
+*   `frontend/src/context/RegistryContext.jsx`: The heart of the platform's state-management and API coordination.
+*   `smart_contracts/`: Foundry/Solidity implementation for future on-chain migration.
 
 **Geo-Trust** — *Securing the world's most valuable assets, one block at a time.*
