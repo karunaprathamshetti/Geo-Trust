@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const RegistryContext = createContext();
+
+// Support for production API or local fallback
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 export const useRegistry = () => useContext(RegistryContext);
@@ -10,25 +12,27 @@ export const RegistryProvider = ({ children }) => {
   const [transactions, setTransactions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Fetch Live Data from MongoDB API
+  // Robust Fetch with Validation
   const fetchRegistryData = async () => {
     setIsLoading(true);
     try {
+      console.log('🔄 Syncing with Geo-Trust Live API...');
       const [propRes, txRes] = await Promise.all([
-        fetch(`${API_BASE_URL}/properties`),
-        fetch(`${API_BASE_URL}/transactions`)
+        fetch(`${API_BASE_URL}/properties`).then(r => r.ok ? r.json() : []),
+        fetch(`${API_BASE_URL}/transactions`).then(r => r.ok ? r.json() : [])
       ]);
 
-      const props = await propRes.json();
-      const txs = await txRes.json();
-
-      setProperties(props);
-      setTransactions(txs);
+      // Ensure we only store valid arrays to prevent frontend crashes (.map is not a function)
+      setProperties(Array.isArray(propRes) ? propRes : []);
+      setTransactions(Array.isArray(txRes) ? txRes : []);
+      
     } catch (err) {
-      console.warn('API Error, falling back to cached local storage:', err);
-      // Fallback to local storage if API is down
+      console.error('⚠️ API Connectivity Issue:', err);
+      
+      // Fallback to local storage persistence
       const savedProps = localStorage.getItem('gt_properties');
       const savedTxs = localStorage.getItem('gt_transactions');
+      
       if (savedProps) setProperties(JSON.parse(savedProps));
       if (savedTxs) setTransactions(JSON.parse(savedTxs));
     } finally {
@@ -40,14 +44,18 @@ export const RegistryProvider = ({ children }) => {
     fetchRegistryData();
   }, []);
 
-  // Update Cache when state changes
+  // Update Cache when state changes safely
   useEffect(() => {
-    if (properties.length > 0) localStorage.setItem('gt_properties', JSON.stringify(properties));
-    if (transactions.length > 0) localStorage.setItem('gt_transactions', JSON.stringify(transactions));
+    if (Array.isArray(properties) && properties.length > 0) {
+      localStorage.setItem('gt_properties', JSON.stringify(properties));
+    }
+    if (Array.isArray(transactions) && transactions.length > 0) {
+      localStorage.setItem('gt_transactions', JSON.stringify(transactions));
+    }
   }, [properties, transactions]);
 
   const executeTransfer = async (tokenId, newOwner, valueIN, extraMetadata = {}) => {
-    // 1. Prepare Simulated Blockchain Data
+    // 1. Prepare Simulated Transaction
     const fakeHash = '0x' + Math.random().toString(16).substring(2, 12) + '...deed';
     const now = new Date();
     const timeString = now.toLocaleString('en-IN', { 
@@ -67,10 +75,10 @@ export const RegistryProvider = ({ children }) => {
       area: extraMetadata.area || 'Unknown'
     };
 
-    // 2. Instant UI Update (Optimistic)
+    // 2. Optimistic UI update
     setTransactions(prev => [transactionData, ...prev]);
 
-    // 3. Wait for "Consensus" (8 seconds)
+    // 3. Simulated Consensus (8 seconds)
     setTimeout(async () => {
       const finalBlock = (Math.floor(Math.random() * 1000) + 8500).toString();
       const finalTx = { ...transactionData, status: 'TRANSFERRED', block: finalBlock };
@@ -91,7 +99,7 @@ export const RegistryProvider = ({ children }) => {
       };
 
       try {
-        // 4. PERSIST TO LIVE DATABASE
+        // 4. Live API Persistence
         const response = await fetch(`${API_BASE_URL}/transfer`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -99,11 +107,13 @@ export const RegistryProvider = ({ children }) => {
         });
 
         if (response.ok) {
-          fetchRegistryData(); // Refresh state from DB
+          fetchRegistryData(); // Re-sync state from DB
+        } else {
+          throw new Error('API Transfer Failed');
         }
       } catch (err) {
-        console.error('Failed to persist transfer to live DB:', err);
-        // Manual state update if API fails
+        console.error('❌ Persistent Transfer Error, falling back to local state:', err);
+        // Manual local state update logic if API is unreachable
         setTransactions(prev => prev.map(tx => tx.hash === fakeHash ? finalTx : tx));
         setProperties(prev => {
           const exists = prev.find(p => p.surveyNo.includes(tokenId));

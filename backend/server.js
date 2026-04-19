@@ -63,8 +63,8 @@ app.get('/api/properties', async (req, res) => {
   }
 });
 
-// Create/Seed properties (Initial setup)
-app.post('/api/properties/seed', async (req, res) => {
+// Create/Seed properties (Initial setup) - Changed to GET for easier execution
+app.get('/api/properties/seed', async (req, res) => {
   try {
     await Property.deleteMany({});
     const seedData = [
@@ -98,7 +98,7 @@ app.post('/api/properties/seed', async (req, res) => {
       }
     ];
     const created = await Property.insertMany(seedData);
-    res.json(created);
+    res.json({ message: 'Database Seeded Successfully!', count: created.length, data: created });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -136,4 +136,6 @@ app.post('/api/transfer', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Geo-Trust API running on port ${PORT}`));
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Geo-Trust API running on http://0.0.0.0:${PORT}`);
+});
