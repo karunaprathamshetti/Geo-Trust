@@ -8,6 +8,8 @@
 
 **Geo-Trust** is a premier, blockchain-powered geospatial registry platform. By merging high-precision GIS mapping with an immutable digital ledger, Geo-Trust provides a production-grade system for secure property life-cycle management. It features a live Full-Stack architecture with a persistent MongoDB database and a cinematic Glassmorphism UI.
 
+🚀 **Live Demo**: [geo-trust-seven.vercel.app](https://geo-trust-seven.vercel.app)
+
 ---
 
 ## ✨ Core Pillars & New Features
